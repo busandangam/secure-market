@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}상품목록{% endblock %}
+{% block content %}
+<div class="card">
+  <form method="get" action="{{ url_for('product.dashboard') }}" style="display:flex; gap:8px;">
+    <input type="text" name="q" placeholder="상품명 검색" value="{{ q }}" maxlength="100">
+    <button type="submit" style="margin-top:0">검색</button>
+  </form>
+</div>
+
+<h2>상품 목록 {% if q %}<span class="muted">— "{{ q }}" 검색 결과 {{ products|length }}건</span>{% endif %}</h2>
+<div class="grid">
+  {% for p in products %}
+  <div class="product-card">
+    {% if p['image_path'] %}<img src="{{ url_for('product.uploaded_file', filename=p['image_path']) }}" alt="">{% endif %}
+    <div><a href="{{ url_for('product.detail', product_id=p['id']) }}">{{ p['title'] }}</a></div>
+    <div class="muted">{{ p['price'] }}P · {{ p['seller_name'] }}</div>
+  </div>
+  {% else %}
+  <p class="muted">표시할 상품이 없습니다.</p>
+  {% endfor %}
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h3>전체 채팅</h3>
+  <div id="chat-box"></div>
+  <form id="chat-form" style="display:flex; gap:8px;">
+    <input type="text" id="chat-input" placeholder="메시지 입력 (최대 1000자)" maxlength="1000" autocomplete="off">
+    <button type="submit" style="margin-top:0">전송</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+  const socket = io();
+  const box = document.getElementById('chat-box');
+  // XSS 방지: 메시지는 반드시 textContent로만 렌더링 (innerHTML 금지)
+  socket.on('global_message', (m) => {
+    const line = document.createElement('div');
+    const name = document.createElement('b');
+    name.textContent = m.sender + ': ';
+    const body = document.createElement('span');
+    body.textContent = m.content;
+    line.appendChild(name); line.appendChild(body);
+    box.appendChild(line);
+    box.scrollTop = box.scrollHeight;
+  });
+  document.getElementById('chat-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('chat-input');
+    const content = input.value.trim();
+    if (!content) return;
+    socket.emit('global_message', { content });
+    input.value = '';
+  });
+</script>
+{% endblock %}

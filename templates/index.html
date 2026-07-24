@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>중고마켓에 오신 것을 환영합니다</h1>
+  <p>안전한 중고거래 플랫폼입니다. 로그인 후 상품을 둘러보세요.</p>
+  <a class="btn" href="{{ url_for('auth.login') }}">로그인</a>
+  <a class="btn" href="{{ url_for('auth.register') }}">회원가입</a>
+</div>
+{% endblock %}

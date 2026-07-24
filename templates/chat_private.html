@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}1:1 채팅{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ peer['username'] }}님과의 1:1 채팅</h2>
+  <div id="pm-box">
+    {% for m in messages %}
+    <div><b>{{ m['sender_name'] }}:</b> {{ m['content'] }}</div>
+    {% endfor %}
+  </div>
+  <form id="pm-form" style="display:flex; gap:8px;">
+    <input type="text" id="pm-input" placeholder="메시지 입력" maxlength="1000" autocomplete="off">
+    <button type="submit" style="margin-top:0">전송</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+  const peerId = {{ peer['id']|tojson }};
+  const socket = io();
+  const box = document.getElementById('pm-box');
+  box.scrollTop = box.scrollHeight;
+  socket.on('connect', () => socket.emit('join_private', { peer_id: peerId }));
+  // XSS 방지: textContent로만 렌더링
+  socket.on('private_message', (m) => {
+    const line = document.createElement('div');
+    const name = document.createElement('b');
+    name.textContent = m.sender + ': ';
+    const body = document.createElement('span');
+    body.textContent = m.content;
+    line.appendChild(name); line.appendChild(body);
+    box.appendChild(line);
+    box.scrollTop = box.scrollHeight;
+  });
+  document.getElementById('pm-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('pm-input');
+    const content = input.value.trim();
+    if (!content) return;
+    socket.emit('private_message', { peer_id: peerId, content });
+    input.value = '';
+  });
+</script>
+{% endblock %}

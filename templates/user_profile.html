@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ u['username'] }} 프로필{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ u['username'] }} {% if u['status'] == 'dormant' %}<span class="badge dormant">휴면</span>{% endif %}</h2>
+  <p style="white-space:pre-wrap">{{ u['bio'] or '소개글이 없습니다.' }}</p>
+  <p class="muted">가입일: {{ u['created_at'] }}</p>
+  {% if u['id'] != current_user['id'] %}
+    <a class="btn" href="{{ url_for('user_misc.private_chat', peer_id=u['id']) }}">1:1 채팅</a>
+    <a class="btn" href="{{ url_for('user_misc.transfer', to=u['username']) }}">송금</a>
+    <a class="btn danger" href="{{ url_for('user_misc.report', type='user', id=u['id']) }}">신고</a>
+  {% endif %}
+</div>
+<h3>판매 중인 상품</h3>
+<div class="grid">
+  {% for p in products %}
+  <div class="product-card">
+    <div><a href="{{ url_for('product.detail', product_id=p['id']) }}">{{ p['title'] }}</a></div>
+    <div class="muted">{{ p['price'] }}P</div>
+  </div>
+  {% else %}<p class="muted">판매 중인 상품이 없습니다.</p>{% endfor %}
+</div>
+{% endblock %}

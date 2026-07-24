@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}회원가입{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>회원가입</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>계정명 (3~20자, 영문/숫자/밑줄)</label>
+    <input type="text" name="username" required maxlength="20">
+    <label>비밀번호 (8자 이상)</label>
+    <input type="password" name="password" required minlength="8">
+    <label>비밀번호 확인</label>
+    <input type="password" name="password2" required minlength="8">
+    <button type="submit">가입하기</button>
+  </form>
+</div>
+{% endblock %}

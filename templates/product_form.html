@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ '상품 등록' if mode == 'new' else '상품 수정' }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ '새 상품 등록' if mode == 'new' else '상품 수정' }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>상품명</label>
+    <input type="text" name="title" required maxlength="100" value="{{ p['title'] if p else '' }}">
+    <label>설명</label>
+    <textarea name="description" rows="5" required maxlength="2000">{{ p['description'] if p else '' }}</textarea>
+    <label>가격 (포인트)</label>
+    <input type="number" name="price" required min="0" step="1" value="{{ p['price'] if p else '' }}">
+    <label>사진 (선택, 2MB 이하, png/jpg/jpeg/gif/webp)</label>
+    <input type="file" name="image" accept=".png,.jpg,.jpeg,.gif,.webp">
+    <button type="submit">{{ '등록' if mode == 'new' else '수정' }}</button>
+  </form>
+</div>
+{% endblock %}

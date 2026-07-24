@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}마이페이지{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>마이페이지</h2>
+  <p><b>계정명:</b> {{ user['username'] }} · <b>잔액:</b> {{ user['balance'] }}P · <b>가입일:</b> {{ user['created_at'] }}</p>
+</div>
+<div class="card">
+  <h3>소개글 수정</h3>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="bio">
+    <textarea name="bio" rows="3" maxlength="500">{{ user['bio'] }}</textarea>
+    <button type="submit">저장</button>
+  </form>
+</div>
+<div class="card">
+  <h3>비밀번호 변경</h3>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="password">
+    <label>현재 비밀번호</label>
+    <input type="password" name="current_password" required>
+    <label>새 비밀번호 (8자 이상)</label>
+    <input type="password" name="new_password" required minlength="8">
+    <button type="submit">변경</button>
+  </form>
+</div>
+{% endblock %}

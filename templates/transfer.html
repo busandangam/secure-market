@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}송금{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>송금</h2>
+  <p><b>내 잔액:</b> {{ balance }}P</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>받는 사람 (계정명)</label>
+    <input type="text" name="receiver" required value="{{ pre_receiver }}">
+    <label>금액 (포인트)</label>
+    <input type="number" name="amount" required min="1" step="1">
+    <button type="submit">송금하기</button>
+  </form>
+</div>
+<div class="card">
+  <h3>최근 송금 내역</h3>
+  <table>
+    <tr><th>일시</th><th>보낸 사람</th><th>받은 사람</th><th>금액</th></tr>
+    {% for t in history %}
+    <tr>
+      <td class="muted">{{ t['created_at'] }}</td>
+      <td>{{ t['sender_name'] }}{% if t['sender_id'] == me['id'] %} (나){% endif %}</td>
+      <td>{{ t['receiver_name'] }}{% if t['receiver_id'] == me['id'] %} (나){% endif %}</td>
+      <td>{{ t['amount'] }}P</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">송금 내역이 없습니다.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
