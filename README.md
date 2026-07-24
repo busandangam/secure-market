@@ -8,7 +8,7 @@ Flask + Flask-SocketIO + SQLite 기반이며, 회원가입/상품/실시간 채�
 miniconda(또는 anaconda)가 필요합니다. https://docs.anaconda.com/free/miniconda/index.html
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/busandangam/secure-market.git
 cd secure-market
 conda env create -f enviroments.yaml
 conda activate secure_coding

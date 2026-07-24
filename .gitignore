@@ -4,3 +4,4 @@ market.db
 uploads/*
 !uploads/.gitkeep
 .env
+tmp/
