@@ -22,7 +22,7 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "output" / "pdf"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-OUT_PDF = OUT_DIR / "REPORT_DRAFT.pdf"
+OUT_PDF = OUT_DIR / "[WHS][secure-coding][09반]김진영(9078).pdf"
 
 FONT_REGULAR = r"C:\Windows\Fonts\malgun.ttf"
 FONT_BOLD = r"C:\Windows\Fonts\malgunbd.ttf"
